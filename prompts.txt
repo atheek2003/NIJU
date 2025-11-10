@@ -1,0 +1,450 @@
+Hey! So I’m working on a full-stack e-commerce website using the MERN stack (MongoDB, Express, React, Node.js).
+
+🧩 1. Architecture and Planning
+🧠 Prompt 1.1: System Architecture Plan
+
+Hey Cursor, can you please help me write detailed technical architecture documentation for a MERN e-commerce site?
+
+Here’s what I need:
+
+Use React (frontend), Node + Express (backend), and MongoDB as database.
+
+Show how the frontend and backend talk to each other.
+
+Create a database schema with collections like users, products, cart, and orders.
+
+List out all REST API endpoints (with input and output formats).
+
+Maybe draw or describe a data flow — like how a user adds something to cart or places an order.
+
+Also mention security, performance optimization, and deployment setup (local + production).
+
+Output should be a Markdown doc with:
+
+Architecture overview
+
+Tech stack
+
+Database design
+
+API specs
+
+Deployment notes
+
+Make it look like something a software engineer would write.
+
+📁 Prompt 1.2: Project Folder Structure
+
+Hey Cursor, can you create an ideal MERN project structure for this e-commerce app?
+
+Requirements:
+
+Frontend and backend in separate folders
+
+Backend should follow MVC (models, controllers, routes, etc.)
+
+Frontend should have components, context, services, and pages
+
+Include utils, middleware, and config folders for backend
+
+Add constants.js, api.js, etc. for frontend organization
+
+Show the folder tree and short explanation for each folder
+
+⚙️ 2. Backend Implementation
+🚀 Prompt 2.1: Setting Up Express Server
+
+Hey Cursor, please write me a production-ready Express.js server setup.
+
+Requirements:
+
+Use dotenv for environment variables
+
+Add CORS and body parser
+
+Connect to MongoDB
+
+Create a /health route
+
+Include error handling middleware
+
+Graceful shutdown on crash
+
+Configurable port
+
+File: server.js
+
+🛒 Prompt 2.2: Product Model (MongoDB)
+
+Hey Cursor, I need a Mongoose schema for products.
+
+Fields:
+
+name (string, required)
+
+description (string, required, max length)
+
+price (number, min 0, two decimals)
+
+category (enum)
+
+imageUrl (string, default placeholder)
+
+stock (number, min 0)
+
+rating (0–5)
+
+reviews (number count)
+
+Also:
+
+Add timestamps
+
+Create virtuals for formatted price
+
+Include methods for category filtering
+
+Add indexes on name and category
+
+File: models/Product.js
+
+🛍️ Prompt 2.3: Cart Model
+
+Hey Cursor, make a cart schema in MongoDB for each user.
+
+Requirements:
+
+One cart per user (unique userId)
+
+items array with product snapshots (name, price, image, quantity)
+
+Automatically calculate total price
+
+Add methods to add/remove/update items
+
+Use pre-save middleware for recalculating totals
+
+File: models/Cart.js
+
+🔧 Prompt 2.4: Product Controller
+
+Hey Cursor, write me the product controller with CRUD APIs.
+
+Features:
+
+Get all products (with pagination + sorting)
+
+Get product by ID
+
+Create product
+
+Update product
+
+Delete product
+
+Filter by category
+
+Handle invalid IDs and validation errors properly
+
+File: controllers/productController.js
+
+🛒 Prompt 2.5: Cart Controller
+
+Hey Cursor, now make a cart controller that handles add/update/remove cart items.
+
+Features:
+
+Create/get user cart
+
+Add item (check product + stock)
+
+Update quantity
+
+Remove item
+
+Clear entire cart
+
+Return updated totals and item count
+
+File: controllers/cartController.js
+
+🧭 Prompt 2.6: API Routes
+
+Hey Cursor, can you create route files for products and carts?
+
+Endpoints:
+Products
+
+GET /api/products
+
+GET /api/products/:id
+
+POST /api/products
+
+PUT /api/products/:id
+
+DELETE /api/products/:id
+
+Cart
+
+GET /api/cart/:userId
+
+POST /api/cart/:userId/items
+
+PUT /api/cart/:userId/items/:productId
+
+DELETE /api/cart/:userId/items/:productId
+
+DELETE /api/cart/:userId
+
+Files:
+
+routes/productRoutes.js
+
+routes/cartRoutes.js
+
+🧩 Prompt 2.7: Error Handler Middleware
+
+Hey Cursor, please make a global error handler for the backend.
+
+Should:
+
+Catch all async errors
+
+Format consistent JSON responses
+
+Handle Mongoose errors
+
+Hide stack trace in production
+
+Log errors in console
+
+File: middleware/errorHandler.js
+
+🗄️ Prompt 2.8: Database Connection Module
+
+Hey Cursor, please create a MongoDB connection file with proper error handling and logging.
+
+File: config/database.js
+
+💻 3. Frontend Implementation
+⚡ Prompt 3.1: React Setup with Vite
+
+Hey Cursor, please initialize a React + Vite project with routing.
+
+Requirements:
+
+Use React Router
+
+Setup proxy to backend
+
+Add main entry (main.jsx, App.jsx)
+
+Port 3000 frontend, backend 5000
+
+🌐 Prompt 3.2: API Service (Axios)
+
+Hey Cursor, can you create an api.js file that configures Axios with:
+
+Base URL
+
+Timeout
+
+Interceptors for errors
+
+Environment-based config
+
+📦 Prompt 3.3: Product Service
+
+Hey Cursor, make a service that calls the product APIs.
+
+Functions:
+
+getProducts()
+
+getProductById()
+
+getProductsByCategory()
+
+createProduct()
+
+updateProduct()
+
+deleteProduct()
+
+File: services/productService.js
+
+🛒 Prompt 3.4: Cart Service
+
+Hey Cursor, same for cart — I need functions for cart CRUD.
+
+File: services/cartService.js
+
+💬 Prompt 3.5: Cart Context Provider
+
+Hey Cursor, can you make a React Context to handle global cart state?
+
+It should have:
+
+cart state
+
+item count
+
+total price
+
+add/update/remove methods
+
+loading and error states
+
+File: context/CartContext.jsx
+
+🧠 Prompt 3.6: Utils
+
+Hey Cursor, I need utilities:
+
+formatCurrency.js (to format prices)
+
+constants.js (categories, default user ID, etc.)
+
+🧭 Prompt 3.7: Navbar Component
+
+Hey Cursor, please create a Navbar with:
+
+Logo link
+
+Nav links
+
+Cart icon with item count badge
+
+Responsive and sticky top
+
+Files: Navbar.jsx, Navbar.css
+
+🏷️ Prompt 3.8: Product Card
+
+Hey Cursor, build a ProductCard component that shows image, name, price, rating, and “Add to Cart” button.
+Handle out-of-stock state.
+
+🧱 Prompt 3.9: Product List
+
+Hey Cursor, make a grid layout to show multiple ProductCards.
+Add an empty message when no products found.
+
+🔍 Prompt 3.10: Product Filter
+
+Hey Cursor, build dropdowns to filter and sort products.
+Filters: category, price, rating, etc.
+
+🧮 Prompt 3.11: Cart Item Component
+
+Hey Cursor, create a CartItem with:
+
+Product image + name + price
+
+Quantity controls
+
+Remove button
+
+💰 Prompt 3.12: Cart Summary Component
+
+Hey Cursor, make a summary showing subtotal, tax, total, and buttons for checkout/clear cart.
+
+🔄 Prompt 3.13: Loading Spinner
+
+Hey Cursor, I want a simple spinner component with an optional message.
+
+⚓ Prompt 3.14: Footer Component
+
+Hey Cursor, make a footer with copyright and links.
+
+🏠 Prompt 3.15: Home Page
+
+Hey Cursor, build a HomePage that fetches and shows products with filters and pagination.
+
+🧾 Prompt 3.16: Product Details Page
+
+Hey Cursor, make a detailed product view page that fetches by ID and has add-to-cart functionality.
+
+🛍️ Prompt 3.17: Cart Page
+
+Hey Cursor, build a page showing all cart items + summary.
+Handle empty cart and responsive layout.
+
+🔗 Prompt 3.18: App and Routing
+
+Hey Cursor, put everything together:
+
+Use React Router
+
+Wrap with CartProvider
+
+Add routes for /, /product/:id, and /cart
+
+Include Navbar and Footer
+
+🧱 4. Database and Model Design
+
+Hey Cursor, help me design MongoDB schemas for products and carts.
+Include indexing strategy and justify design decisions.
+
+🧩 5. Component Development & UI Guidelines
+
+Hey Cursor, make sure all components are:
+
+Responsive (mobile-first, grid/flex)
+
+Accessible (labels, alt text, keyboard friendly)
+
+⚙️ 6. Testing & Optimization
+
+Hey Cursor, can you suggest optimization ideas?
+
+Lazy loading images
+
+useMemo/useCallback
+
+Pagination
+
+API caching
+
+Proper error boundaries
+
+🚀 7. Deployment Setup
+
+Hey Cursor, please help me set up:
+
+Frontend build (Vite) for production
+
+Backend (Express) using PM2
+
+Connect MongoDB Atlas
+
+Setup environment variables and CORS properly
+
+📘 8. Documentation
+
+Hey Cursor, finally help me write a nice README.md and detailed API documentation for the project.
+
+README should include:
+
+Overview
+
+Stack
+
+Setup steps
+
+Folder structure
+
+Run commands
+
+License
+
+✅ Notes for Myself
+
+Use prompts in order, since each one depends on the previous.
+
+Review generated code and tweak as needed.
+
+Keep everything consistent in style and naming.
+
+Add small UI improvements later like toast notifications, etc.
